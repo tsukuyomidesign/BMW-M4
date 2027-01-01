@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Follow the BMW M4 Coupé from the test road to the six pistons beneath its hood. An independent interactive film by Tsukuyomi Lab.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>BMW M4 — Anatomy of Performance · Tsukuyomi Lab</title>
+  <script type="module" crossorigin src="./assets/index-B1m3iwOR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B_VIlozm.css">
+</head>
+<body>
+  <div class="stage" aria-hidden="true">
+    <picture id="poster">
+      <source media="(max-aspect-ratio: 69/100)" srcset="./images/phone/0000.webp">
+      <source media="(max-aspect-ratio: 11/10)" srcset="./images/tablet/0000.webp">
+      <img src="./images/wide/0000.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas id="screen"></canvas>
+    <div class="grade"></div>
+  </div>
+  <header>
+    <a class="brand" href="#film/overview" data-target="0" aria-label="Tsukuyomi Lab, back to the opening shot">
+      <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+        <path d="M37.9 28A18.8 18.8 0 1 1 22.56 2.35 16 16 0 1 0 37.9 28Z" fill="currentColor"/>
+        <path d="M12.15 26.65 35.9 7.5 24.7 24.95l-7.9 3.64Z" fill="currentColor"/>
+      </svg><span>Tsukuyomi Lab</span>
+    </a>
+    <nav id="chapters" aria-label="Film chapters"></nav>
+    <div class="tools">
+      <button id="credits-open" aria-haspopup="dialog">Credits<span class="cross" aria-hidden="true"></span></button>
+      <button id="menu-open" aria-haspopup="dialog" aria-label="Open chapters"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <div class="titles">
+      <div id="identity">
+        <div class="kicker"><i></i><span>G82</span><b>/</b><span>Coupé</span></div>
+        <h1>BMW M4</h1>
+        <p>Anatomy of Performance</p>
+        <div class="byline">An independent concept by Tsukuyomi Lab.</div>
+      </div>
+      <div id="subtitle" aria-hidden="true"><div class="kicker"><i></i><span></span></div><h2></h2><p></p></div>
+    </div>
+    <section class="sr-only" aria-label="Film description">
+      <h2>Inside the M4</h2>
+      <p>The camera tracks the BMW through a concrete testing gallery. The hood, doors and bodywork lift away above the chassis. The wheels separate to expose the brake discs and suspension. Follow the transmission to the inline-six engine. Its housings part, revealing six pistons, valve gear and a rotating crankshaft. The car reassembles for the final shot.</p>
+      <p>The internal components are an artistic interpretation. All chapters can be reached from the navigation. Use the motion control to pause or switch to stills.</p>
+    </section>
+    <div id="scroll-track" aria-hidden="true"></div>
+  </main>
+  <footer>
+    <div class="foot-left">
+      <button id="explore" type="button"><span class="mouse" aria-hidden="true"><i></i></span><span>Scroll to explore</span></button>
+      <button id="inspect" type="button" aria-haspopup="dialog" aria-controls="inspection" hidden>
+        <svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+          <path d="M12 17C6 16.4 2 14.6 2 12c0-3.1 5.8-5.3 13-5.3s13 2.2 13 5.3c0 2.7-4.3 4.7-11 5.1m3.3-3.5L17 17.1l3.6 3.1"/>
+          <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/>
+        </svg>Explore in 3D
+      </button>
+      <div id="note" role="status"></div>
+      <button id="retry" hidden>Retry 3D</button>
+    </div>
+    <div class="transport">
+      <div class="position" aria-label="Chapter navigation">
+        <span id="current">01</span><div id="segments"></div><span class="total">06</span>
+      </div>
+      <button id="motion" class="round" aria-label="Pause motion" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M6.5 5h3.8v14H6.5zm7.2 0h3.8v14h-3.8z"/><path class="play-icon" d="m7 4 13 8-13 8z"/></svg></button>
+    </div>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+  </footer>
+  <dialog id="inspection" aria-labelledby="gallery-model" aria-describedby="gesture-note">
+    <div id="orbit-surface" aria-hidden="true"></div>
+    <div class="gallery-top">
+      <h2 id="gallery-model">BMW M4</h2>
+      <button type="button" id="leave" autofocus>Back to film<span class="cross" aria-hidden="true"></span></button>
+    </div>
+    <div class="gallery-bottom">
+      <div class="gallery-views" role="group" aria-label="Vehicle view">
+        <button type="button" data-station="0" aria-pressed="true">Assembled</button>
+        <button type="button" data-station="1" aria-pressed="false">Exploded</button>
+        <button type="button" data-station="2" aria-pressed="false">Engine</button>
+      </div>
+      <p id="gesture-note">Drag to rotate<span class="sr-only"> or use the arrow keys. Use plus and minus to zoom. Home resets the view. Escape returns to the film.</span></p>
+      <div class="gallery-lens" role="group" aria-label="Camera">
+        <button type="button" id="farther" aria-label="Zoom out" title="Zoom out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg>
+        </button>
+        <button type="button" id="closer" aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" id="recenter" aria-label="Reset camera" title="Reset camera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .75 6M4 4v6h6"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="credits" aria-labelledby="credits-label">
+    <div class="sheet">
+      <div class="dialog-top">
+        <div class="kicker"><i></i><span>Production notes</span></div>
+        <button class="dismiss round" aria-label="Close credits" autofocus><span class="cross"></span></button>
+      </div>
+      <h2 id="credits-label">Anatomy of<br>Performance</h2>
+      <p class="lead">An independent concept by Tsukuyomi Lab. This project has no affiliation with or endorsement from BMW AG.</p>
+      <dl>
+        <dt>Vehicle</dt><dd><a href="https://sketchfab.com/3d-models/bmw-m4-g82-coupe-free-high-detail-8704e302e4214c849bc607edb294be8a" target="_blank" rel="noopener">BMW M4 G82 Coupe</a> by Sloftm_Carz. Rescaled, separated, refinished, optimized and animated.</dd>
+        <dt>Engine</dt><dd>Selected parts adapted from <a href="https://vinish.dev/free-3d-models/premium-car-engines" target="_blank" rel="noopener">Straight-Six Engine</a> by vinish.dev. New dimensions, materials and animation.</dd>
+        <dt>License</dt><dd>Both source models use <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Mechanical details are illustrative. No factory CAD was used.</dd>
+        <dt>Type</dt><dd>Inter Tight by the Inter Project Authors, <a href="./licenses/inter-tight.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>.</dd>
+      </dl>
+      <button type="button" class="settings" id="stills"><span>Use still images</span><span class="switch" aria-hidden="true"></span></button>
+    </div>
+  </dialog>
+  <dialog id="menu" aria-labelledby="menu-label">
+    <div class="sheet">
+      <div class="dialog-top">
+        <h2 class="kicker" id="menu-label"><i></i>Chapters</h2>
+        <button class="dismiss round" aria-label="Close chapters" autofocus><span class="cross"></span></button>
+      </div>
+      <nav id="mobile-nav" aria-label="Jump to a chapter"></nav>
+      <button class="settings" id="mobile-credits">Project credits<span class="cross" aria-hidden="true"></span></button>
+    </div>
+  </dialog>
+  <noscript><p>This interactive film needs JavaScript. BMW M4 G82 Coupé by Sloftm_Carz, adapted under CC BY 4.0. Independent concept by Tsukuyomi Lab.</p></noscript>
+</body>
+</html>
